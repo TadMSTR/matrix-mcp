@@ -12,3 +12,7 @@ htmlcov/
 .env.*
 *.core
 core.[0-9]*
+
+# Key material (repo standard B6)
+*.key
+*.pem
