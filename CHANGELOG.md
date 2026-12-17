@@ -5,10 +5,15 @@
 ### Security
 
 - **Secret scanning in CI** (`.github/workflows/secret-scan.yml`, repo standard B14). gitleaks
-  8.30.1, pinned by version and SHA-256, scans the full history of every branch on push to
+  8.30.1, pinned by version and SHA-256, scans the full history of every branch, tag and
+  PR head (`refs/pull/*/head`, which GitHub keeps after a branch is deleted) on push to
   main, on each PR and weekly. `tests/check_gitleaks_gate.py` runs first and fails the job
-  unless the scan's `--log-opts` is exactly `--all --full-history -m`, `.gitleaks.toml`
-  loads the default rules and exempts nothing outside exact listed fixtures, no commit
+  unless the workflow fetches every PR head and runs exactly the scan command the probe
+  runs (no `GITLEAKS_*` variable, no `working-directory`), `.gitleaks.toml` holds only the
+  shapes the probe accepts (the default rules, none disabled or redefined; allowlists
+  scoped to this repo's own rules, an exact fixture value under `tests/`, or an exact
+  rotated value in the commits that hold it; table and key names spelled exactly), each
+  of those checks rejects a table of known-bad configs and workflow edits, no commit
   in history carries gitleaks' inline allow comment and no `.gitleaksignore` exists, and
   every planted synthetic credential (in history only, under `tests/`, in a merge resolution)
   turns the scan red while the real tree stays green.
