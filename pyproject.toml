@@ -61,7 +61,7 @@ dev = [
     "pytest-asyncio>=0.23",
     "pytest-cov>=4.0",
     # Pinned exactly: an unpinned formatter makes `ruff format --check` depend on the day.
-    "ruff==0.16.0",
+    "ruff==0.17.7",
 ]
 
 [tool.uv]
