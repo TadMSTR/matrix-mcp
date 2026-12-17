@@ -32,7 +32,7 @@ requires-python = ">=3.12"
 # Lock-held, all nine: authlib, certifi, cryptography, dnspython, idna, jaraco-context,
 # joserfc, pycryptodome, pydantic-settings.
 dependencies = [
-    "matrix-nio>=0.25.2,<0.26",
+    "matrix-nio>=0.26.0,<0.27",
     "fastmcp>=3.4.10,<4",
     "python-dotenv>=1.2.2,<2",
     "markdown>=3.8.1,<4",
